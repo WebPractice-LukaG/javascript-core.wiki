@@ -1,0 +1,1 @@
+![istSOS Javascript Core Class Structure](javascript-core/images/class-structure.png)
