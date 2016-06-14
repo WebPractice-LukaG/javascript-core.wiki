@@ -1,1 +1,1 @@
-![istSOS Javascript Core Class Structure](javascript-core/images/class-structure.png)
+[[https://github.com/WebPractice-LukaG/javascript-core/blob/master/images/class-structure.png|alt=class_structure]]
