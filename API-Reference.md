@@ -57,7 +57,7 @@ new istsos.Server(
     url {String}
     eventType {istsos.events.EventType}
     method {String}
-    opt_data {JSON|Object} /* optional (for POST/PUT/DELETE
+    opt_data {JSON} /* optional (for POST/PUT/DELETE
                                 requests required) */                            
 )
 * addService(service {istsos.Service})
@@ -91,7 +91,11 @@ new istsos.Database(
 ```
 #####*properties:*
 ```javascript
-dbConf {JSON|Object}
+* dbname {String}
+* host {String}
+* user {String}
+* password {String}
+* port {int}
 ```
 #####*methods:*
 ```javascript
@@ -99,12 +103,12 @@ dbConf {JSON|Object}
     url {String}
     eventType {istsos.events.EventType}
     method {String}
-    opt_data {JSON|Object} /* optional (for POST/PUT/DELETE
+    opt_data {JSON} /* optional (for POST/PUT/DELETE
                                 requests required) */                            
 )
 * getDb( //AJAX request|GET
     serviceName {String}
-    server {istsos.Server|Object}
+    server {istsos.Server}
 )
 * setDb( //AJAX request|PUT
     dbname {String}
@@ -112,11 +116,11 @@ dbConf {JSON|Object}
     user {String}
     passwrod {String}
     port {int}
-    server {istsos.Server|Object}
-    opt_service {istsos.Service|Object} /* optional (if not provided
+    server {istsos.Server}
+    opt_service {istsos.Service} /* optional (if not provided
                                            'default' value will be set */ 
-* validateDb({istsos.Server|Object}) //AJAX request|POST
-* getDbObject() // @returns {JSON|Object}
+* validateDb({istsos.Server}) //AJAX request|POST
+* getDbJSON() // @returns {JSON}
 ```
 
 ---
@@ -127,7 +131,7 @@ dbConf {JSON|Object}
 @params
 new istsos.Configuration(
             serviceName {String}
-            server {istsos.Server|Object}
+            server {istsos.Server}
 ```
 #####*properties:*
 ```javascript
@@ -140,7 +144,7 @@ new istsos.Configuration(
     url {String}
     eventType {istsos.events.EventType}
     method {String}
-    opt_data {JSON|Object} /* optional (for POST/PUT/DELETE
+    opt_data {JSON} /* optional (for POST/PUT/DELETE
                                 requests required) */                            
 )
 * getConf() //AJAX request|GET
@@ -208,25 +212,33 @@ new istsos.Configuration(
 ```javascript
 @constructor
 @params
-new istsos.Date(opt_descr {String})
+new istsos.Date(
+        year {int}
+        month {int}
+        day {int}
+        hours {int}
+        minutes {int}
+        seconds {int}
+        gmt {int}
+        opt_descr {String}
+)
 ```
 #####*properties:*
 ```javascript
+* year {String}
+* month {String}
+* day {String}
+* hours {String}
+* minutes {String}
+* seconds {String}
+* gmt {String}
 * description {String} /* optional (if not provided,
                         default text will be set) */
 ```
 #####*methods:*
 ```javascript
 * getDescription() // @returns {String}
-* getDateString(   // @returns {String}
-    year {int}
-    month {int}
-    day {int}
-    hours {int}
-    minutes {int}
-    seconds {int}
-    gmt {int} 
-) 
+* getDateString() // @returns {String}
 ```
 
 ---
