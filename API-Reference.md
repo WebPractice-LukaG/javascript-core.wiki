@@ -8,21 +8,21 @@ new istsos.IstSOS()
 ```
 #####*properties:*
 ```javascript
-* servers {Array<Server|Object>}
+* servers {Array<istsos.Server>}
 ```
 #####*methods:*
 ```javascript
-* addServer(server {Server|Object})
+* addServer(server {istsos.Server})
 * updateServer(
     old_name {String}, 
     new_name {String},
     new_url {String},
-    new_config {istsos.Configuration|Object},
-    new_defaultDb {istsos.Database|Object} 
+    new_config {istsos.Configuration},
+    new_defaultDb {istsos.Database} 
 )
 * removeServer(name {String})
-* getServer(name {String})  // @returns {istsos.Server|Object}
-* getServerList()  // @returns {Array<istsos.Server|Object>}
+* getServer(name {String})  // @returns {istsos.Server}
+* getServerList()  // @returns {Array<istsos.Server>}
 ```
 
 ---
@@ -43,13 +43,13 @@ new istsos.Server(
 ```javascript
 * serverName {String}
 * url {String}
-* defaultDb {istsos.Database|Object}
-* opt_config {istsos.Config|Object} /* optional (if empty, 
+* defaultDb {istsos.Database}
+* opt_config {istsos.Config} /* optional (if empty, 
                                                 instance of istsos.Configuration is created 
                                                  with defualt config) */
-* opt_loginConfig {JSON|Object} /* optional (if empty,
+* opt_loginConfig {JSON} /* optional (if empty,
                                              empty object is created */
-* services {Array<istsos.Service|Object>}
+* services {Array<istsos.Service>}
 ```
 #####*methods:*
 ```javascript
@@ -60,19 +60,19 @@ new istsos.Server(
     opt_data {JSON|Object} /* optional (for POST/PUT/DELETE
                                 requests required) */                            
 )
-* addService(service {istsos.Service|Object})
-* registerService(service {istsos.Service|Object}) //AJAX request|POST
-* deleteService(service {istsos.Service|Object}) //AJAX request|DELETE
-* getService(service {istsos.Service|Object}) //AJAX request|GET
+* addService(service {istsos.Service})
+* registerService(service {istsos.Service}) //AJAX request|POST
+* deleteService(service {istsos.Service}) //AJAX request|DELETE
+* getService(service {istsos.Service}) //AJAX request|GET
 * getStatus() //AJAX request|GET
 * getAboutInfo() //AJAX request|GET
 * getConfig() //AJAX request|GET
-* getConfigProperty() // @returns {Array<istsos.Configuration|Object>}
-* getServicesProperty() // @returns {Array<istsos.Service|Object>}
+* getConfigProperty() // @returns {Array<istsos.Configuration>}
+* getServicesProperty() // @returns {Array<istsos.Service>}
 * getServices() AJAX request|GET
-* getDefaultDbProperty()// @returns {Array<istsos.Database|Object>}
+* getDefaultDbProperty()// @returns {Array<istsos.Database>}
 * getDefaultDb() AJAX request|GET
-* getUrl()// @returns {Array<istsos.Service|Object>}
+* getUrl()// @returns {Array<istsos.Service>}
 ```
 
 ---
