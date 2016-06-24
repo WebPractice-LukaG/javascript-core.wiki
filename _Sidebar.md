@@ -1,6 +1,6 @@
 <b>[[Home|https://github.com/WebPractice-LukaG/javascript-core/wiki]]</b><br/>
 <b>[[Class Structure|https://github.com/WebPractice-LukaG/javascript-core/wiki/Class-structure]]</b><br/>
-<b>[[API Reference|https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference]]</b><br/>
+<b>[[API Reference|https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference]]</b>
 * [[IstSOS class|https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class]]
 * [[Server class|https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosserver-class]]
 * [[Database class|https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosdatabase-class]]
