@@ -21,8 +21,10 @@ new istsos.IstSOS()
     new_defaultDb {istsos.Database} 
 )
 * removeServer(name {String})
-* getServer(name {String})  // @returns {istsos.Server}
-* getServerList()  // @returns {Array<istsos.Server>}
+* getServer(name {String})
+      RETURNS:: {istsos.Server}
+* getServerList()
+      RETURNS:: {Array<istsos.Server>}
 ```
 
 ---
@@ -34,9 +36,9 @@ new istsos.IstSOS()
 new istsos.Server(
                 serverName {String}, 
                 url {String}, 
-                defaultDb {istsos.Database|Object}, 
+                defaultDb {istsos.Database}, 
                 opt_config {istsos.Config}, 
-                opt_loginConfig {JSON|Object}
+                opt_loginConfig {JSON}
 )
 ```
 #####*properties:*
@@ -44,7 +46,7 @@ new istsos.Server(
 * serverName {String}
 * url {String}
 * defaultDb {istsos.Database}
-* opt_config {istsos.Config} /* optional (if empty, 
+* opt_config {istsos.Configuration} /* optional (if empty, 
                                                 instance of istsos.Configuration is created 
                                                  with defualt config) */
 * opt_loginConfig {JSON} /* optional (if empty,
@@ -61,18 +63,38 @@ new istsos.Server(
                                 requests required) */                            
 )
 * addService(service {istsos.Service})
-* registerService(service {istsos.Service}) //AJAX request|POST
-* deleteService(service {istsos.Service}) //AJAX request|DELETE
-* getService(service {istsos.Service}) //AJAX request|GET
-* getStatus() //AJAX request|GET
-* getAboutInfo() //AJAX request|GET
-* getConfig() //AJAX request|GET
-* getConfigProperty() // @returns {Array<istsos.Configuration>}
-* getServicesProperty() // @returns {Array<istsos.Service>}
-* getServices() AJAX request|GET
-* getDefaultDbProperty()// @returns {Array<istsos.Database>}
-* getDefaultDb() AJAX request|GET
-* getUrl()// @returns {Array<istsos.Service>}
+* registerService(service {istsos.Service}) 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_SERVICE
+* deleteService(service {istsos.Service})
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_SERVICE
+* getService(service {istsos.Service})
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: SERVICE
+* getServices()
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: SERVICES
+* getServicesProperty()
+      @returns {Array<istsos.Service>}
+* getStatus()
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: STATUS
+* getAboutInfo()
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: ABOUT
+* getConfig()
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: CONFIGURATION
+* getConfigProperty()
+      RETURNS:: {Array<istsos.Configuration>}
+* getDefaultDbProperty()
+      RETURNS:: {Array<istsos.Database>}
+* getDefaultDb()
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: DATABASE
+* getUrl()
+      RETURNS:: {Array<istsos.Service>}
 ```
 
 ---
