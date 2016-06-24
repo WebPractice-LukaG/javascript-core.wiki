@@ -1,0 +1,5 @@
+[[https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class|IstSOS class]]
+[[https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class|IstSOS class]]
+[[https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class|IstSOS class]]
+[[https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class|IstSOS class]]
+[[https://github.com/WebPractice-LukaG/javascript-core/wiki/API-Reference#istsosistsos-class|IstSOS class]]
