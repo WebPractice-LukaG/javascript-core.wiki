@@ -14,19 +14,19 @@ new istsos.IstSOS()
 ```javascript
 * addServer(server {istsos.Server})
 * updateServer(
-    old_name {String}, 
-    new_name {String},
-    new_url {String},
-    new_config {istsos.Configuration},
-    new_defaultDb {istsos.Database} 
-)
+      old_name {String}, 
+      new_name {String},
+      new_url {String},
+      new_config {istsos.Configuration},
+      new_defaultDb {istsos.Database} 
+     )
 * removeServer(name {String})
 * getServer(name {String})
-  ======================================
+      ==================================
       RETURNS:: {istsos.Server}
   ======================================
 * getServerList()
-  ======================================
+      ==================================
       RETURNS:: {Array<istsos.Server>}
   ======================================
 ```
@@ -50,11 +50,9 @@ new istsos.Server(
 * serverName {String}
 * url {String}
 * defaultDb {istsos.Database}
-* opt_config {istsos.Configuration} /* optional (if empty, 
-                                                instance of istsos.Configuration is created 
-                                                 with defualt config) */
-* opt_loginConfig {JSON} /* optional (if empty,
-                                             empty object is created */
+* opt_config {istsos.Configuration} /* optional (if empty, instance of istsos.Configuration is created with
+                                                                                           defualt config) */
+* opt_loginConfig {JSON} // optional (if empty, empty object is created 
 * services {Array<istsos.Service>}
 ```
 #####*methods:*
@@ -68,59 +66,59 @@ new istsos.Server(
 )
 * addService(service {istsos.Service})
 * registerService(service {istsos.Service})
-  ====================================== 
+      ================================== 
       AJAX request|POST
       FIRES:: istsos.events.EventType: NEW_SERVICE
   ======================================
 * deleteService(service {istsos.Service})
-  ======================================
+      ==================================
       AJAX request|DELETE
       FIRES:: istsos.events.EventType: DELETE_SERVICE
   ======================================
 * getService(service {istsos.Service})
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: SERVICE
   ======================================
 * getServices()
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: SERVICES
   ======================================
 * getServicesProperty()
-  ======================================
+      ==================================
       RETURNS:: {Array<istsos.Service>}
   ======================================
 * getStatus()
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: STATUS
   ======================================
 * getAboutInfo()
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: ABOUT
   ======================================
 * getConfig()
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: CONFIGURATION
   ======================================
 * getConfigProperty()
-  ======================================
+      ==================================
       RETURNS:: {Array<istsos.Configuration>}
   ======================================
 * getDefaultDbProperty()
-  ======================================
+      ==================================
       RETURNS:: {Array<istsos.Database>}
   ======================================
 * getDefaultDb()
-  ======================================
+      ==================================
       AJAX request|GET
       FIRES:: istsos.events.EventType: DATABASE
   ======================================
 * getUrl()
-  ======================================
+      ==================================
       RETURNS:: {Array<istsos.Service>}
   ======================================
 ```
@@ -150,27 +148,41 @@ new istsos.Database(
 #####*methods:*
 ```javascript
 * executeRequest(
-    url {String}
-    eventType {istsos.events.EventType}
-    method {String}
-    opt_data {JSON} /* optional (for POST/PUT/DELETE
-                                requests required) */                            
-)
-* getDb( //AJAX request|GET
-    serviceName {String}
-    server {istsos.Server}
-)
-* setDb( //AJAX request|PUT
-    dbname {String}
-    host {String}
-    user {String}
-    passwrod {String}
-    port {int}
-    server {istsos.Server}
-    opt_service {istsos.Service} /* optional (if not provided
-                                           'default' value will be set */ 
-* validateDb({istsos.Server}) //AJAX request|POST
-* getDbJSON() // @returns {JSON}
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON} // optional (for POST/PUT/DELETE requests required)                          
+     )
+* getDb( 
+      serviceName {String}
+      server {istsos.Server}
+     )
+      ==================================
+      AJAX request|GET
+      FIRES:: istsos.events.EventsType: DATABASE
+========================================
+* setDb(
+      dbname {String}
+      host {String}
+      user {String}
+      passwrod {String}
+      port {int}
+      server {istsos.Server}
+      opt_service {istsos.Service} // optional (if not provided 'default' value will be set
+     )
+      ==================================
+      AJAX request|PUT
+      FIRES:: istsos.events.EventsType: UPDATE_DATABASE
+========================================
+* validateDb({istsos.Server})
+      ==================================
+      AJAX request|POST
+      FIRES:: istsos.events.EventsType: VALIDATE_DB
+========================================
+* getDbJSON()
+      ==================================
+      RETURNS:: {JSON}
+========================================
 ```
 
 ---
