@@ -134,7 +134,7 @@ new istsos.Database(
             host {String}
             user {String}
             password {String}
-            port {int}
+            port {integer}
 )
 ```
 #####*properties:*
@@ -143,7 +143,7 @@ new istsos.Database(
 * host {String}
 * user {String}
 * password {String}
-* port {int}
+* port {integer}
 ```
 #####*methods:*
 ```javascript
@@ -166,7 +166,7 @@ new istsos.Database(
       host {String}
       user {String}
       passwrod {String}
-      port {int}
+      port {integer}
       server {istsos.Server}
       opt_service {istsos.Service} // optional (if not provided 'default' value will be set
      )
@@ -330,13 +330,13 @@ new istsos.Configuration(
 @constructor
 @params
 new istsos.Date(
-        year {int}
-        month {int}
-        day {int}
-        hours {int}
-        minutes {int}
-        seconds {int}
-        gmt {int}
+        year {integer}
+        month {integer}
+        day {integer}
+        hours {integer}
+        minutes {integer}
+        seconds {integer}
+        gmt {integer}
         opt_descr {String}
 )
 ```
