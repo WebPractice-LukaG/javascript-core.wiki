@@ -349,13 +349,18 @@ new istsos.Date(
 * minutes {String}
 * seconds {String}
 * gmt {String}
-* description {String} /* optional (if not provided,
-                        default text will be set) */
+* description {String} /* optional (if not provided, default text will be set) */
 ```
 #####*methods:*
 ```javascript
-* getDescription() // @returns {String}
-* getDateString() // @returns {String}
+* getDescription()
+      ================================== 
+      RETURNS:: {String}
+  ======================================
+* getDateString()
+      ================================== 
+      RETURNS:: {String}
+  ======================================
 ```
 
 ---
