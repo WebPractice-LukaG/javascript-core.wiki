@@ -203,69 +203,124 @@ new istsos.Configuration(
 #####*methods:*
 ```javascript
 * executeRequest(
-    url {String}
-    eventType {istsos.events.EventType}
-    method {String}
-    opt_data {JSON} /* optional (for POST/PUT/DELETE
-                                requests required) */                            
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON} /* optional (for POST/PUT/DELETE requests required) */                            
 )
-* getConf() //AJAX request|GET
-* getProvider() //AJAX request|GET
-* updateProvider( //AJAX request|PUT
-    providerName {String}
-    providerSite {String}
-    contactName {String}
-    contactPosition {String}
-    contactVoice {String}
-    contactFax {String}
-    contactEmail {String}
-    contactDeliveryPoint {String}
-    contactPostalCode {String}
-    contactCity {String}
-    contactAdminArea {String}
-    contactCountry {String}
-)
-* getIdentification() //AJAX request|GET
+* getConf()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: CONFIGURATION
+  ======================================
+* getProvider()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: PROVIDER
+  ======================================
+* updateProvider(
+      providerName {String}
+      providerSite {String}
+      contactName {String}
+      contactPosition {String}
+      contactVoice {String}
+      contactFax {String}
+      contactEmail {String}
+      contactDeliveryPoint {String}
+      contactPostalCode {String}
+      contactCity {String}
+      contactAdminArea {String}
+      contactCountry {String}
+     )
+      ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_PROVIDER
+  ======================================
+* getIdentification()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: IDENTIFICATION
+  ======================================
 * updateIdentification( //AJAX request|PUT
-    title {String}
-    abstract {String}
-    urnVersion {String}
-    authority {String}
-    fees {String}
-    keywords {String}
-    accessConstrains {String}   
-)
-* getMqtt() //AJAX request|GET
-* updateMqtt( //AJAX request|PUT
-    brokerPassword {String}
-    brokerUser {String}
-    brokerTopic {String}
-    brokerUrl {String}
-    brokerPort {String}
-)
-* getCrs() //AJAX request|GET
-* updateCrs( //AJAX request|PUT
-    z_axis_name {String}
-    x_axis_name {String}
-    y_axis_name {String}
-    allowedEpsg {String}
-    istsosEpsg {String}
-)
-* getObservationConf() //AJAX request|GET
-* updateObservationConf( //AJAX request|PUT
-    correctQi {String}
-    statQi {String}
-    defaultQi {String}
-    aggregateNoDataQi {String}
-    maxGoPeriod {String}
-    transactionalLog {String}
-    aggregateNoData {String}    
-)
-* getProxy() //AJAX request|GET
-* updateProxy( //AJAX request|PUT
-    newUrl {String}
-)
+      title {String}
+      abstract {String}
+      urnVersion {String}
+      authority {String}
+      fees {String}
+      keywords {String}
+      accessConstrains {String}   
+     )
+     ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: UPDATE_IDENTIFICATION
+  ======================================
+* getMqtt()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: MQTT
+  ======================================
+* updateMqtt(
+      brokerPassword {String}
+      brokerUser {String}
+      brokerTopic {String}
+      brokerUrl {String}
+      brokerPort {String}
+     )
+      ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_MQTT
+  ======================================
+* getCrs()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: CRS
+  ======================================
+* updateCrs(
+      z_axis_name {String}
+      x_axis_name {String}
+      y_axis_name {String}
+      allowedEpsg {String}
+      istsosEpsg {String}
+     )
+      ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_CRS
+  ======================================
+* getObservationConf()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: OBSERVATION_CONF
+  ======================================
+* updateObservationConf(
+      correctQi {String}
+      statQi {String}
+      defaultQi {String}
+      aggregateNoDataQi {String}
+      maxGoPeriod {String}
+      transactionalLog {String}
+      aggregateNoData {String}    
+     )
+      ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_OBSERVATION_CONF
+  ======================================
+* getProxy()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: PROXY
+  ======================================
+* updateProxy(
+      newUrl {String}
+     )
+      ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_PROXY
+  ======================================
 * getEpsgCodes()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: EPSG_CODES
+  ======================================
 ```
 
 ---
