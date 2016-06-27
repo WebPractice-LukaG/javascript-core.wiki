@@ -392,6 +392,183 @@ new istsos.Service(
 * dataQualities {Array<istsos.DataQuality>}
 ```
 #####*methods:*
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON} /* optional (for POST/PUT/DELETE requests required) */                            
+)
+* getServiceJSON()
+      ================================== 
+      RETURNS:: {JSON}
+  ======================================
+* getOfferingsProperty()
+      ================================== 
+      RETURNS:: {Array<istsos.Offering>}
+  ======================================
+* getProceduresProperty()
+      ================================== 
+      RETURNS:: {Array<istsos.Procedure>}
+  ======================================
+* getVirtualProcedures()
+      ================================== 
+      RETURNS:: {Array<istsos.VirtualProcedure>}
+  ======================================
+* getObservedPropertiesProperty()
+      ================================== 
+      RETURNS:: {Array<istsos.ObservedProperty>}
+  ======================================
+* getUomsProperty()
+      ================================== 
+      RETURNS:: {Array<istsos.UnitOfMeasure>}
+  ======================================
+* getDataQualitiesProperty()
+      ================================== 
+      RETURNS:: {Array<istsos.DataQuality>}
+  ======================================
+* addOffering(offering {istsos.Offering})
+* registerOffering(offering {istsos.Offering})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_OFFERING
+  ======================================
+* getOfferingNames()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: OFFERING_NAMES
+  ======================================
+* getOfferings()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: OFFERING_LIST
+  ======================================
+* addProcedure(procedure {istsos.Procedure})
+* registerProcedure (procedure {istsos.Procedure})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_PROCEDURE
+  ======================================
+* getProcedure(procedure {istsos.Procedure})
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: PROCEDURE
+  ======================================
+* getProcedures()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: PROCEDURES
+  ======================================
+* addVirtualProcedure (v_procedure {istsos.VirtualProcedure})
+* registerVirtualProcedure (v_procedure {istsos.VirtualProcedure})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_VIRTUAL_PROCEDURE
+  ======================================
+* getVirtualProcedure(v_procedure {istsos.VirtualProcedure})
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: VIRTUAL_PROCEDURE
+  ======================================
+* getVirtualProcedures()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: VIRTUAL_PROCEDURES
+  ======================================
+* addObservedProperty(property {istsos.ObservedProperty})
+* registerObservedProperty(property {istsos.ObservedProperty})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_OBSERVED_PROPERTY
+  ======================================
+* getObservedProperties()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: OBSERVED_PROPERTIES
+  ======================================
+* getObservedProperty(istsos.ObservedProperty})
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: OBSERVED_PROPERTY
+  ======================================
+* addUom(uom {istsos.UnitOfMeasure})
+* registerUom(uom {istsos.UnitOfMeasure})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_UOM
+  ======================================
+* getUoms()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: UOMS
+  ======================================
+* getUom(uom {istsos.UnitOfMeasure})
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: UOM
+  ======================================
+* addDataQuality(dataQuality {istsos.DataQuality})
+* registerDataQuality(dataQuality {istsos.DataQuality})
+      ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_DATAQUALITY
+  ======================================
+* getDataQualities()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: DATAQUALITIES
+  ======================================
+* getDataQuality(dataQuality {istsos.DataQuality})
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: DATAQUALITY
+  ======================================
+* getSystemTypes()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: SYSTEM_TYPES
+  ======================================
+* getDatabaseProperty()
+      ================================== 
+      RETURNS:: {istsos.Database}
+  ======================================
+* getDatabase()
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: DATABASE
+  ======================================
+* getObservations(
+      offering {istsos.Offering}
+      procedure {istsos.Procedure|istsos.VirtualProcedure}
+      observed_properties {Array<istsos.ObservedProperty>}
+      begin_time {istsos.Date}
+      end_time {istsos.Date}
+     )
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GETOBSERVATIONS
+  ======================================
+* getObservationsBySingleProperty(
+      offering {istsos.Offering}
+      procedure {istsos.Procedure|istsos.VirtualProcedure}
+      observed_property {istsos.ObservedProperty}
+      begin_time {istsos.Date}
+      end_time {istsos.Date}
+     )
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GETOBSERVATIONS_BY_PROPERTY GEOJSON
+  ======================================
+* getFeatureCollection(
+      opt_epsg
+      opt_offering
+      opt_procedure
+     )
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GEOJSON
+  ======================================
+```
 
 ---
 
