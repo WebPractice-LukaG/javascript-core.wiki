@@ -366,8 +366,29 @@ new istsos.Date(
 ---
 
 ###istsos.Service *class*
-
+```javascript
+@constructor
+@params
+new istsos.Service(
+        server {istsos.Server}
+        serviceName {String}
+        opt_db {istsos.Database} // if not provided, default is set
+        opt_config {istsos.Config} // if not provided, default is set
+        opt_epsg {integer} // if not provided, default is set
+)
+```
 #####*properties:*
+* serviceName {String}
+* db {istsos.Database}
+* epsg {int}
+* config {istsos.Configuration}
+* server {istsos.Server}
+* offerings {Array<istsos.Offering>}
+* procedures {Array<istsos.Procedure>}
+* virtualProcedures {Array<istsos.VirtaulProcedure>}
+* observedProperties {Array<istsos.ObservedProperty>}
+* uoms {Array<istsos.UnitOfMeasure>}
+* dataQualities {Array<istsos.DataQuality>}
 
 #####*methods:*
 
