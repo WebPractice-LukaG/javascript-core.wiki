@@ -378,6 +378,7 @@ new istsos.Service(
 )
 ```
 #####*properties:*
+```javascript
 * serviceName {String}
 * db {istsos.Database}
 * epsg {int}
@@ -389,7 +390,7 @@ new istsos.Service(
 * observedProperties {Array<istsos.ObservedProperty>}
 * uoms {Array<istsos.UnitOfMeasure>}
 * dataQualities {Array<istsos.DataQuality>}
-
+```
 #####*methods:*
 
 ---
