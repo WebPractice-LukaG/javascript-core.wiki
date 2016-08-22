@@ -397,7 +397,8 @@ new istsos.Service(
       url {String}
       eventType {istsos.events.EventType}
       method {String}
-      opt_data {JSON} /* optional (for POST/PUT/DELETE requests required) */                            
+      opt_data {JSON} /* optional (for POST/PUT/DELETE requests required) */ 
+      opt_otherData {JSON}                          
 )
 * getServiceJSON()
       ================================== 
@@ -539,7 +540,7 @@ new istsos.Service(
   ======================================
 * getObservations(
       offering {istsos.Offering}
-      procedure {istsos.Procedure|istsos.VirtualProcedure}
+      procedure {Array<istsos.Procedure|istsos.VirtualProcedure>}
       observed_properties {Array<istsos.ObservedProperty>}
       begin_time {istsos.Date}
       end_time {istsos.Date}
@@ -547,6 +548,21 @@ new istsos.Service(
       ================================== 
       AJAX request|GET
       FIRES:: istsos.events.EventType: GETOBSERVATIONS
+  ======================================
+* getObservationsWithAggregation(
+      offering {istsos.Offering}
+      procedure {Array<istsos.Procedure|istsos.VirtualProcedure>}
+      observed_properties {Array<istsos.ObservedProperty>}
+      begin_time {istsos.Date}
+      end_time {istsos.Date}
+      aggFunc{String}
+      aggInterval {String}
+      aggNoData {int}
+      aggNoDataQI {int}
+     )
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GETOBSERVATIONS_AGG
   ======================================
 * getObservationsBySingleProperty(
       offering {istsos.Offering}
@@ -557,7 +573,20 @@ new istsos.Service(
      )
       ================================== 
       AJAX request|GET
-      FIRES:: istsos.events.EventType: GETOBSERVATIONS_BY_PROPERTY GEOJSON
+      FIRES:: istsos.events.EventType: GETOBSERVATIONS_BY_PROPERTY
+  ======================================
+* getObservationsByQualityIndexConstraint(
+      offering {istsos.Offering}
+      procedure {istsos.Procedure|istsos.VirtualProcedure}
+      observed_property {istsos.ObservedProperty}
+      begin_time {istsos.Date}
+      end_time {istsos.Date}
+      constraintType {String}
+      qualityIndexNumber {int|Array<int>}
+     )
+      ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GETOBSERVATIONS_BY_QUALITY
   ======================================
 * getFeatureCollection(
       opt_epsg
