@@ -640,39 +640,97 @@ new istsos.Offering(
      ================================== 
       AJAX request|PUT
       FIRES:: istsos.events.EventType: UPDATE_OFFERING
-  ======================================
+ ======================================
 * deleteOffering()
      ================================== 
       AJAX request|DELETE
       FIRES:: istsos.events.EventType: DELETE_OFFERING
-  ======================================
+ ======================================
 * getMemberProceduresProperty()
      ================================== 
       RETURNS:: {Array<istsos.Procedure|istsos.VirtualProcedure>}
-  ======================================
+ ======================================
 * getMemberProcedures()
      ================================== 
       AJAX request|GET
       FIRES:: istsos.events.EventType: MEMBERLIST
-  ======================================
+ ======================================
 * getNonMemberProcedures()
      ================================== 
       AJAX request|GET
       FIRES:: istsos.events.EventType: NONMEMBERLIST
-  ======================================
+ ======================================
 * getOfferingJSON()
      ================================== 
       RETURNS:: {JSON}
-  ======================================
+ ======================================
 ```
 ---
 
-###istsos.BaseProcedure *class*
-
+###istsos.ProcedureBase *Abstract class*
+```javascript
+@constructor
+@params
+new istsos.ProcedureBase(
+        name {String}
+        description {String}
+        keywords {String}
+        foi_name {String}
+        epsg {int}
+        x {int}
+        y {int}
+        z {int}
+        Outputs {Array<istsos.Output>}
+)
+```
 #####*properties:*
-
+```javascript
+* name {String}
+* description {String}
+* keywords {String}
+* foi_name {String}
+* epsg {int}
+* coordinates {Array<int>}
+* outputs = {Array<istsos.Output>}
+```
 #####*methods:*
-
+```javascript
+* getOutputsProperty()
+     ================================== 
+      RETURNS:: {Array<istsos.Output>}
+ ======================================
+* getProcedureBaseJSON()
+     ================================== 
+      RETURNS:: {JSON}
+ ======================================
+* createContactForm(
+      individualName {String}
+      voice {String}
+      fax {String}
+      email {String}
+      web {String}
+      deliveryPoint {String}
+      city {String}
+      administrativeArea {String}
+      postalCode {String}
+      country {String}
+     )
+     ================================== 
+      RETURNS:: {JSON}
+ ======================================
+* getCapabilitiesUom()
+     ================================== 
+      RETURNS:: {Array<String>}
+ ======================================
+* getCapabilitiesJson()
+     ================================== 
+      RETURNS:: {Array<JSON>}
+ ======================================
+* getIdentificationNames()
+     ================================== 
+      RETURNS:: {Array<JSON>}
+ ======================================
+```
 ---
 
 ###istsos.Procedure *class*
