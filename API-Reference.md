@@ -772,12 +772,8 @@ new istsos.Procedure(
       url {String}
       eventType {istsos.events.EventType}
       method {String}
-      opt_data {JSON} // optional (for POST/PUT/DELETE requests required)                          
+      opt_data {JSON}
      )
-* getProcedureJSON()
-     ================================== 
-      RETURNS:: {JSON}
- ======================================
 * updateProcedure(
       name {String}
       description {String}
@@ -815,13 +811,134 @@ new istsos.Procedure(
       RETURNS:: {JSON}
  ======================================
 ```
+
 ---
 
 ###istsos.VirtualProcedure *class*
-
+```javascript
+@constructor
+@params
+new istsos.VirtualProcedure(
+        name {String}
+        description {String}
+        keywords {String}
+        foi_name {String}
+        epsg {int}
+        x {int}
+        y {int}
+        z {int}
+        outputs {Array<istsos.Output>}
+        systemType {String}
+        sensorType {String}
+        code {String}
+        ratingCurve {JSON}
+)
+```
 #####*properties:*
-
+```javascript
+/* INHERITED FROM istsos.ProcedureBase CLASS */
+* name {String}
+* description {String}
+* keywords {String}
+* foi_name {String}
+* epsg {int}
+* coordinates {Array<int>}
+* outputs = {Array<istsos.Output>}
+/* --------- */
+* systemType {String}
+* sensorType {String}
+* code {String}
+* ratingCurve {JSON}
+* service {istsos.Service}
+```
 #####*methods:*
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON}
+     )
+* getCode()
+     ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: GET_CODE
+ ======================================
+* registerCode()
+     ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_CODE
+ ======================================
+* updateCode(newCode {String)
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_CODE
+ ======================================
+* deleteCode()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_CODE
+ ======================================
+* getCodeProperty
+     ================================== 
+      RETURNS:: {String}
+ ======================================
+* getRatingCurve()
+     ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: RATING_CURVE
+ ======================================
+* registerRatingCurve()
+     ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: NEW_RATING_CURVE
+ ======================================
+* deleteRatingCurve()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_RATING_CURVE
+ ======================================
+* getRatingCurveProperty()
+     ================================== 
+      RETURNS:: {JSON}
+ ======================================
+* updateVirtualProcedure(
+      name {String}
+      description {String}
+      keywords {String}
+      foi_name {String}
+      epsg {int}
+      x {int}
+      y {int}
+      z {int}
+      outputs {Array<istsos.Output>}
+      systemType {String}
+      sensorType {String}
+     )
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_V_PROCEDURE
+ ======================================
+* deleteVirtualProcedure()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_V_PROCEDURE
+ ======================================
+* addMembershipToOffering(offering {istsos.Offering})
+     ================================== 
+      AJAX request|POST
+      FIRES:: istsos.events.EventType: ADD_TO_OFFERING
+ ======================================
+* removeMembershipFromOffering(offering {istsos.Offering})
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: REMOVE_FROM_OFFERING
+ ======================================
+* getOutputsProperty()
+     ================================== 
+      RETURNS:: {JSON}
+ ======================================
+```
 
 ---
 
