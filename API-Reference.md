@@ -978,26 +978,159 @@ new istsos.Output(
 ---
 
 ###istsos.ObservedProperty *class*
-
+```javascript
+@constructor
+@params
+new istsos.ObservedProperty(
+        service {istsos.Service}
+        observedName {String}
+        definitionUrn {String}
+        observedDescr {String}
+        opt_constraintType {String}
+        opt_value {Array<int>|int}
+)
+```
 #####*properties:*
-
+```javascript
+* service {istsos.Service}
+* observedName {String}
+* definitionUrn {istsos.UnitOfMeasure}
+* observedDescr {String}
+* constraint {JSON}
+```
 #####*methods:*
-
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON}
+     )
+* updateProceduresIncluded()
+* getProceduresIncluded()
+     ==================================
+      RETURNS:: {Array<istsos.Procedure|istsos.VirtualProcedure>}
+ ======================================
+* getObservedPropertyJSON()
+     ==================================
+      RETURNS:: {JSON}
+ ======================================
+* updateObservedProperty(
+      newPropertyName {String}
+      newDefinitionUrn {String}
+      newPropertyDescr {String}
+      opt_constraintType {String}
+      opt_value {Array<int>|int}
+     )
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_OBSERVED_PROPERTY
+ ======================================
+* deleteObservedProperty()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_OBSERVED_PROPERTY
+ ======================================
+* validateConstraintInput(
+      constraintType {String}
+      constraintValue {Array<int>|int}
+     )
+     ==================================
+      RETURNS:: {boolean}
+ ======================================
+```
 ---
 
 ###istsos.DataQuality *class*
-
+```javascript
+@constructor
+@params
+new istsos.DataQuality(
+        service {istsos.Service}
+        codeDQ {int}
+        nameDQ {String}
+        descrDQ {String}
+)
+```
 #####*properties:*
-
+```javascript
+* code {int}
+* name {String}
+* description {String}
+* service {istsos.Service}
+```
 #####*methods:*
-
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON}
+     )
+* getDataQualityJSON()
+     ==================================
+      RETURNS:: {JSON}
+ ======================================
+* updateDataQuality(
+      newCodeDQ {int}
+      newNameDQ {String}
+      newDescrDQ {String}
+     )
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_DATAQUALITY
+ ======================================
+* deleteDataQuality()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_DATAQUALITY
+ ======================================
+```
 ---
 
 ###istsos.UnitOfMeasure *class*
-
+```javascript
+@constructor
+@params
+new istsos.UnitOfMeasure(
+        service {istsos.Service}
+        name {String}
+        description {String}
+)
+```
 #####*properties:*
-
+```javascript
+* name {iStringnt}
+* description {String}
+* proceduresIncluded {Array<istsos.Procedure|istsos.VirtualProcedure>}
+* service {istsos.Service}
+```
 #####*methods:*
-
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON}
+     )
+* updateProceduresIncluded()
+* getUomJSON()
+     ==================================
+      RETURNS:: {JSON}
+ ======================================
+* updateUom(
+      newName {String}
+      newDescr {String}
+     )
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_UOM
+ ======================================
+* deleteUom()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_UOM
+ ======================================
+```
 ---
 
