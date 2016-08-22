@@ -942,6 +942,41 @@ new istsos.VirtualProcedure(
 
 ---
 
+###istsos.Output *class*
+```javascript
+@constructor
+@params
+new istsos.Output(
+        property {istsos.ObservedProperty}
+        uom {istsos.UnitOfMeasure}
+        description {String}
+        opt_constraintType {String}
+        opt_constraintValue {Array<int>|int}
+)
+```
+#####*properties:*
+```javascript
+* observedProperty {istsos.ObservedProperty}
+* uom {istsos.UnitOfMeasure}
+* description {String}
+* constraint {JSON}
+```
+#####*methods:*
+```javascript
+* validateConstraintInput(
+      constraintType {String}
+      constraintValue {Array<int>|int}
+     )
+     ==================================
+      RETURNS:: {boolean}
+ ======================================
+* getOutputJSON()
+     ==================================
+      RETURNS:: {JSON}
+ ======================================
+```
+---
+
 ###istsos.ObservedProperty *class*
 
 #####*properties:*
