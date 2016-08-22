@@ -602,11 +602,69 @@ new istsos.Service(
 ---
 
 ###istsos.Offering *class*
-
+```javascript
+@constructor
+@params
+new istsos.Offering(
+        offeringName {String}
+        offeringDescription {String}
+        active {Boolean}
+        expirationDate {istsos.Date}
+        service {istsos.Service}
+)
+```
 #####*properties:*
-
+```javascript
+* offeringName {String}
+* offeringDescription {String}
+* active {Boolean}
+* expirationDate {istsos.Date}
+* service {istsos.Service}
+* memberProcedures {Array<istsos.Procedure|istsos.VirtaulProcedure>}
+```
 #####*methods:*
-
+```javascript
+* executeRequest(
+      url {String}
+      eventType {istsos.events.EventType}
+      method {String}
+      opt_data {JSON} // optional (for POST/PUT/DELETE requests required)                          
+     )
+* addProcedure(procedure {istsos.Procedure|istsos.VirtualProcedure})
+* updateOffering(
+      newName {String}
+      newDescription {String}
+      newActive {boolean}
+      newExpirationDate {istsos.Date}
+     )
+     ================================== 
+      AJAX request|PUT
+      FIRES:: istsos.events.EventType: UPDATE_OFFERING
+  ======================================
+* deleteOffering()
+     ================================== 
+      AJAX request|DELETE
+      FIRES:: istsos.events.EventType: DELETE_OFFERING
+  ======================================
+* getMemberProceduresProperty()
+     ================================== 
+      RETURNS:: {Array<istsos.Procedure|istsos.VirtualProcedure>}
+  ======================================
+* getMemberProcedures()
+     ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: MEMBERLIST
+  ======================================
+* getNonMemberProcedures()
+     ================================== 
+      AJAX request|GET
+      FIRES:: istsos.events.EventType: NONMEMBERLIST
+  ======================================
+* getOfferingJSON()
+     ================================== 
+      RETURNS:: {JSON}
+  ======================================
+```
 ---
 
 ###istsos.BaseProcedure *class*
